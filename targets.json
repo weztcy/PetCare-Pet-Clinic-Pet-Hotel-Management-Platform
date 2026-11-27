@@ -1,0 +1,460 @@
+{
+  "baseUrl": "http://localhost:5180",
+  "format": "1",
+  "outDir": "screenshots",
+  "targets": [
+    {
+      "module": "01-Public",
+      "name": "Halaman Landing & Katalog",
+      "route": "/",
+      "role": "Public",
+      "waitForSelector": ".brand, .nav-caption"
+    },
+    {
+      "module": "01-Public",
+      "name": "Direktori Pencarian Penyedia",
+      "route": "/providers",
+      "role": "Public",
+      "waitForSelector": ".provider-card, .provider-grid, .list-toolbar"
+    },
+    {
+      "module": "01-Public",
+      "name": "Detail Penyedia Layanan",
+      "route": "/providers/1",
+      "role": "Public",
+      "waitForSelector": ".provider-detail-hero, .detail-columns, .panel"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Masuk / Login",
+      "route": "/login",
+      "role": "Public",
+      "isOverlay": true,
+      "waitForSelector": "form, .auth-card, button[type='submit']"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Registrasi / Buat Akun",
+      "route": "/register",
+      "role": "Public",
+      "isOverlay": true,
+      "waitForSelector": "form, .auth-card, button[type='submit']"
+    },
+    {
+      "module": "01-Public",
+      "name": "Pusat Bantuan & Edukasi",
+      "route": "/help",
+      "role": "Public",
+      "waitForSelector": ".panel, .help-topics, .page-header"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Ringkasan Pemilik",
+      "route": "/",
+      "role": "Customer",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".workspace-tag"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Cari Klinik Hewan",
+      "route": "/providers?type=clinic",
+      "role": "Customer",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".provider-card, .provider-grid"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Cari Pet Hotel",
+      "route": "/providers?type=hotel",
+      "role": "Customer",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".provider-card, .provider-grid"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Hewan Saya",
+      "route": "/pets",
+      "role": "Customer",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".pets-grid, .pet-profile-card, .list-toolbar"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Aksi Menu Hewan: Modal Tambah Hewan",
+      "route": "/pets",
+      "role": "Customer",
+      "clickSelector": "button:has-text('Tambah hewan')",
+      "isOverlay": true,
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".modal-dialog, dialog[open], .modal-backdrop"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Pemesanan Perawatan",
+      "route": "/bookings",
+      "role": "Customer",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".booking-card, .list-toolbar, .empty-state"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Riwayat Kesehatan Hewan",
+      "route": "/health",
+      "role": "Customer",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".page-header, .panel, .pets-grid"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu Sekunder: Notifikasi",
+      "route": "/notifications",
+      "role": "Customer",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".panel, .notification-item, .empty-state"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu Sekunder: Pengaturan - Tab Profil Akun",
+      "route": "/settings",
+      "role": "Customer",
+      "tabSelector": ".tabs button:nth-child(1)",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".tabs, form, .panel"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu Sekunder: Pengaturan - Tab Notifikasi",
+      "route": "/settings",
+      "role": "Customer",
+      "tabSelector": ".tabs button:nth-child(2)",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".tabs, .panel"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu Sekunder: Pengaturan - Tab Menjadi Penyedia",
+      "route": "/settings",
+      "role": "Customer",
+      "tabSelector": ".tabs button:nth-child(3)",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".tabs, .panel, form"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu Sekunder: Pusat Bantuan",
+      "route": "/help",
+      "role": "Customer",
+      "sessionStorage": {
+        "petcare_token": "2c894a85e01a23b43fbbcc113674aec6b78ab49021a7dfbbfa283ab1e92a2be8"
+      },
+      "waitForSelector": ".panel, .help-topics"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Dashboard Operasional",
+      "route": "/",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".workspace-tag"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Pemesanan Layanan",
+      "route": "/bookings",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".booking-card, .list-toolbar"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Kalender Booking",
+      "route": "/calendar",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".panel, .calendar-view, .calendar-grid"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Data Hewan Terlayani",
+      "route": "/pets",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".pets-grid, .pet-profile-card, .list-toolbar"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Rekam Kesehatan & Medis",
+      "route": "/health",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".page-header, .panel"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Profil Penyedia",
+      "route": "/manage/profile",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".provider-selector, form, .panel"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Layanan & Tim Dokter",
+      "route": "/manage/services",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".provider-selector, .panel"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Jadwal Praktik Dokter",
+      "route": "/manage/schedules",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".provider-selector, .panel"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Kandang & Kapasitas Pet Hotel",
+      "route": "/manage/kennels",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".provider-selector, .panel"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Manajemen Dokter & Staf",
+      "route": "/manage/staff",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".provider-selector, .panel"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Transaksi Operasional",
+      "route": "/transactions",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".stats-grid, table, .table-wrap"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu: Laporan Operasional & Okupansi",
+      "route": "/reports",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".stats-grid, .two-columns"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu Sekunder: Notifikasi Penyedia",
+      "route": "/notifications",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".panel, .notification-item, .empty-state"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu Sekunder: Pengaturan Akun",
+      "route": "/settings",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".tabs, form, .panel"
+    },
+    {
+      "module": "03-Provider-Portal",
+      "name": "Menu Sekunder: Pusat Bantuan",
+      "route": "/help",
+      "role": "Provider",
+      "sessionStorage": {
+        "petcare_token": "f04652c21fc8e85456d00e83ea8dbc95c537cceb1bbaf38c3ec9570cba5660d2"
+      },
+      "waitForSelector": ".panel, .help-topics"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Dashboard Platform PetCare",
+      "route": "/",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".workspace-tag"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Manajemen Pengguna",
+      "route": "/admin/users",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Aksi Menu Pengguna: Modal Kelola Akun",
+      "route": "/admin/users",
+      "role": "Admin",
+      "clickSelector": "button:has-text('Kelola')",
+      "isOverlay": true,
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".modal-dialog, dialog[open], .modal-backdrop"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Verifikasi Penyedia",
+      "route": "/admin/providers",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".admin-provider-grid, .panel"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Aksi Menu Verifikasi: Modal Tinjau Penyedia",
+      "route": "/admin/providers",
+      "role": "Admin",
+      "clickSelector": "button:has-text('Tinjau verifikasi')",
+      "isOverlay": true,
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".modal-dialog, dialog[open], .modal-backdrop"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Semua Pemesanan Platform",
+      "route": "/bookings",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".booking-card, .list-toolbar"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Transaksi & Refund Platform",
+      "route": "/transactions",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".stats-grid, table, .table-wrap"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Laporan Platform",
+      "route": "/reports",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".stats-grid, .two-columns"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Audit Log Platform",
+      "route": "/admin/audit",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": "table tbody tr"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Konfigurasi Platform",
+      "route": "/admin/settings",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".panel, form"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu Sekunder: Notifikasi Admin",
+      "route": "/notifications",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".panel, .notification-item, .empty-state"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu Sekunder: Pengaturan Akun Admin",
+      "route": "/settings",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".tabs, form, .panel"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu Sekunder: Pusat Bantuan Admin",
+      "route": "/help",
+      "role": "Admin",
+      "sessionStorage": {
+        "petcare_token": "33c607863ad3b8a3c9a298ba4db9e7fe3f74e4792e5968bbe7f3e62827172a6a"
+      },
+      "waitForSelector": ".panel, .help-topics"
+    }
+  ]
+}

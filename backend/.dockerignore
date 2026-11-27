@@ -1,0 +1,4 @@
+vendor
+.env
+writable
+tests/results

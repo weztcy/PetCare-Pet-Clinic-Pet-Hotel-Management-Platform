@@ -1,0 +1,35 @@
+# Environment
+.env
+.env*.local
+!.env.example
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/vendor/
+.venv/
+__pycache__/
+
+# Build & Cache
+frontend/dist/
+.next/
+*.tsbuildinfo
+.phpunit.cache/
+.phpunit.result.cache
+
+# Writable & Backups
+backend/writable/*
+!backend/writable/.htaccess
+backups/
+
+# Testing & Coverage
+coverage/
+test-results/
+playwright-report/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

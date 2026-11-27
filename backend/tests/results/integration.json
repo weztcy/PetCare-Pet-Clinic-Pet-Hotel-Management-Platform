@@ -1,0 +1,275 @@
+{
+  "run": "2be23d70b",
+  "results": [
+    {
+      "test": "Health and MySQL connectivity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Anonymous access denied",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Registration and verification delivered by email",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Customer cannot read another pet",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Invalid weight rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Private document upload validates real MIME",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Executable disguised as image rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Cannot upload to another customer pet",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Owner can download private document",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Other customer cannot download private document",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Pending providers hidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Verified provider is discoverable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Concurrent final doctor slot: exactly one succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Client cannot bypass slot capacity with exclude parameter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Cross-provider staff denied booking detail",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Cross-provider catalog mutation denied",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Concurrent final hotel unit: exactly one succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Client cannot bypass nightly capacity with exclude parameter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Hotel nightly total calculated on server",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Check-out date frees next night",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Invalid hotel date range rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Invalid webhook signature rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Signed webhook works without customer browser",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Duplicate webhook is idempotent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Webhook confirms booking and records paid status",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Cancellation retains paid transaction for refund review",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Gateway refund requires selected gateway adapter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Released slot can be booked again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Full refund recorded once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Double refund rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Checkout hold created",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Closed schedule revalidated at submit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "New clinical visit created",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Customer cannot write professional medical record",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Medical correction creates immutable addendum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Customer sees published records, not internal notes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Vaccine stores author and next due date",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Ordinary admin cannot edit super admin settings",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Transactional notification delivered in-app",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Notifications can be marked read",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Provider report scoped to membership",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Audit log available to admin only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Invalid password reset token rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Customer cannot edit provider configuration",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Only completed customer visit can be reviewed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Duplicate review rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Hotel add-on price snapshotted into total",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Booking retries use idempotency key",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Extra charge cannot be paid before customer consent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Other customer cannot approve extra charge",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Hotel check-in, updates, charges and check-out persist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Signed failed gateway event recorded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Gateway expiry releases booking",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "Late payment is retained for review without rebooking capacity",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

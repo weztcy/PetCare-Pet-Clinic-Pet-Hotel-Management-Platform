@@ -1,0 +1,8 @@
+# Optional live source mounts. Run with: docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+services:
+  backend:
+    volumes:
+      - ./backend/app:/var/www/html/app
+  worker:
+    volumes:
+      - ./backend/app:/var/www/html/app

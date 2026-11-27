@@ -1,0 +1,79 @@
+name: petcare
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: petcare
+      MYSQL_USER: petcare
+      MYSQL_PASSWORD: ${DB_PASSWORD:-petcare_local_2026}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-petcare_root_local_2026}
+    volumes: ["mysql_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  backend:
+    build: ./backend
+    ports: ["127.0.0.1:8180:80"]
+    environment: &backend-env
+      CI_ENVIRONMENT: development
+      app_baseURL: http://localhost:5180/
+      database_default_hostname: mysql
+      database_default_database: petcare
+      database_default_username: petcare
+      database_default_password: ${DB_PASSWORD:-petcare_local_2026}
+      database_default_DBDriver: MySQLi
+      SEED_DEMO: ${SEED_DEMO:-true}
+      PAYMENT_MODE: ${PAYMENT_MODE:-simulation}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-local-demo-webhook-change-before-deploy}
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      APP_ORIGIN: http://localhost:5180
+      FCM_PROJECT_ID: ${FCM_PROJECT_ID:-}
+      FCM_SERVICE_ACCOUNT: /run/secrets/firebase.json
+    volumes: ["uploads:/var/www/html/writable/uploads"]
+    depends_on:
+      mysql: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/api/health') ? 0 : 1);"]
+      interval: 15s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    restart: unless-stopped
+  worker:
+    build: ./backend
+    entrypoint: ["/bin/sh", "-c", "while true; do php spark petcare:reminders; sleep 60; done"]
+    environment: *backend-env
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(is_file('writable/cache/worker-heartbeat') && time()-filemtime('writable/cache/worker-heartbeat')<180 ? 0 : 1);"]
+      interval: 60s
+      start_period: 90s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:5180:80"]
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:8125:8025"]
+  backup:
+    image: mysql:8.4
+    entrypoint: ["/bin/bash", "/scripts/backup.sh"]
+    environment:
+      MYSQL_PWD: ${DB_PASSWORD:-petcare_local_2026}
+    volumes: ["./backend/scripts/backup.sh:/scripts/backup.sh:ro", "backup_data:/backups"]
+    depends_on:
+      mysql: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  mysql_data:
+  uploads:
+  backup_data:
